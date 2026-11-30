@@ -11,7 +11,7 @@
       "seed": 16
     },
     "proposed": {
-      "name": "Bất đồng giữa yolo26n@640 và yolo26s@1280, cộng hộp nhỏ điểm thấp",
+      "name": "Bất đồng giữa yolo26n@640 và yolo26s@1280, cộng hộp nhỏ điểm thấp; xếp hạng bằng tổng conf (công thức sum, chọn trên dev)",
       "seed": null
     },
     "split_rule": "Xáo trộn mã ảnh val2017 với seed 16: 200 ảnh đầu là dev, 800 ảnh kế là pool, 50 ảnh dự phòng. Loại ảnh pool gần trùng ảnh dev (pHash, Hamming <= 6).",
