@@ -1,0 +1,17 @@
+{
+  "lock_tag": "selection-locked",
+  "lock_commit": "0cbf36c080b1a7e0a34ad3ddcd03d8805c563a88",
+  "selection_sha256": "996bf93ff4bb2e62409d6e6b9488fb8badb6d0429be0876369e8a0be1c830e8a",
+  "review_sheet_sha256": "fff1b51639d1934abea2dbdab77bd2bed222b5a8cbf1a7a8a09b76b26bc4ae22",
+  "shuffle_seed": 16,
+  "unique_images": 97,
+  "conf": 0.3,
+  "iou": 0.5,
+  "height_range": [
+    8,
+    32
+  ],
+  "height_upper_exclusive": true,
+  "shared_first_rows": 10,
+  "assignment": "After row 10: Huy odd, Quan even (1-based)"
+}
