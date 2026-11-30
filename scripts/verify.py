@@ -62,12 +62,21 @@ def write_bytes(path, data):
     tmp.replace(path)
 
 
+def locked_content(name, data):
+    """Comparable bytes; submission status may change after the lock, nothing else."""
+    if name != "submission.json":
+        return data.replace(b"\r\n", b"\n")
+    content = json.loads(data)
+    content.pop("status", None)
+    return json.dumps(content, ensure_ascii=False).encode("utf-8")
+
+
 def lock_check():
     commit = git("rev-parse", f"{TAG}^{{commit}}").decode().strip()
     git("merge-base", "--is-ancestor", commit, "HEAD")
     for name in PROTECTED:
-        original = git("show", f"{TAG}:{name}").replace(b"\r\n", b"\n")
-        if Path(name).read_bytes().replace(b"\r\n", b"\n") != original:
+        original = locked_content(name, git("show", f"{TAG}:{name}"))
+        if locked_content(name, Path(name).read_bytes()) != original:
             raise ValueError(f"Locked input differs from {TAG}: {name}")
     return commit
 
