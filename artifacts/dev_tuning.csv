@@ -1,0 +1,4 @@
+formula,hits_at_13,p_at_13,hits_at_25,p_at_25,dev_failures,dev_images,chosen
+max,10,0.7692,13,0.5200,17,200,false
+sum,11,0.8462,14,0.5600,17,200,true
+noisy_or,11,0.8462,14,0.5600,17,200,false
