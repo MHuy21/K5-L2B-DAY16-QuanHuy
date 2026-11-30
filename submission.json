@@ -2,7 +2,7 @@
   "schema": "day16-codex-v1",
   "group_id": "2A202603301",
   "track": "A",
-  "status": "draft",
+  "status": "completed",
   "protocol": {
     "pool": "Một phần COCO val2017, 800 ảnh, danh sách tại artifacts/split.csv",
     "evaluation_unit": "image",
