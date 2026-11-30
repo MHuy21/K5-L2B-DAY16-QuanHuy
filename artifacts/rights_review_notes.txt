@@ -1,6 +1,9 @@
 C08 - COCO metadata rights review
 Checked on: 2026-11-30 (Asia/Saigon)
-Checker: Codex for Quan (automated COCO metadata review, not human sign-off)
+Reviewer of record: Quan (set by Quan in rights_review.csv, commit 4f6ea63;
+data_manifest.csv was regenerated from that file in commit 0c4793f).
+Method: automated COCO metadata review run with Codex. This note does not
+document a manual image-by-image inspection of all 97 records.
 Access date: 2026-11-30, consistent with local downloaded image timestamps.
 
 Scope: all 97 distinct samples in artifacts/selection_locked.csv. No selection
@@ -16,14 +19,15 @@ All 97 records matched known licenses and have a COCO source URL.
 share_allowed=yes is the lab policy's metadata-based eligibility (IDs 4,5,7,8),
 not a claim that the present Flickr page, author, or all personality/privacy
 rights have been checked. It does not authorize immediate public upload.
-Source-page, author and current-license checks for the actual public figures
-must still be done in GD6. All original and annotated review JPGs stay in work/.
+Source-page, author and current-license checks were done on 2026-12-01 for the
+three public figures only (figures/source_checks.json). Other original and
+annotated review JPGs stay in data/ and work/.
 
 Recorded license counts across selected images:
 1 BY-NC-SA: 26; 2 BY-NC: 13; 3 BY-NC-ND: 25; 4 BY: 20;
 5 BY-SA: 8; 6 BY-ND: 4; 7 No known copyright restrictions: 1.
 29 records are eligible for public-figure consideration under the lab's policy;
-68 are marked share_allowed=no. No originals or review pictures are committed.
+68 are marked share_allowed=no. Only the three annotated figures are committed.
 
 Primary sources opened during this metadata review:
 https://creativecommons.org/licenses/by-nc-sa/2.0/
