@@ -1,0 +1,4 @@
+sample_id,file,author,license,license_url,source_url,checked_on,transformations
+coco-000000210273,coco-000000210273.jpg,toehk,CC BY 2.0,https://creativecommons.org/licenses/by/2.0/,https://www.flickr.com/photos/toehk/5336041838/,2026-12-01,Added bounding boxes; JPEG re-encoding
+coco-000000433515,coco-000000433515.jpg,Chris Osborne,CC BY 2.0,https://creativecommons.org/licenses/by/2.0/,https://www.flickr.com/photos/45809285@N00/4510111045/,2026-12-01,Added bounding boxes; JPEG re-encoding
+coco-000000423617,coco-000000423617.jpg,SgTransport,CC BY 2.0,https://creativecommons.org/licenses/by/2.0/,https://www.flickr.com/photos/sgtransport/8195678412/,2026-12-01,Added bounding boxes; JPEG re-encoding

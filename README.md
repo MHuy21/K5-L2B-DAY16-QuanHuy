@@ -86,7 +86,54 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 ### Dữ liệu và quyền sử dụng
 
-[Nêu lý do chọn dữ liệu, cách chia tập, số mẫu hoặc số cảnh và những giới hạn. Ghi quyền của dữ liệu, nhãn và mô hình nếu dùng. Nếu tự thu dữ liệu, mô tả cách xin đồng ý, bảo vệ người tham gia và giới hạn quyền xem. Ghi rõ nguồn nếu dùng dữ liệu diễn cảnh hoặc mô phỏng.]
+Nhóm dùng một phần **COCO val2017** vì dữ liệu có ảnh đời thường với nhiều người nhỏ và nhãn hộp để đối chiếu với dự đoán. Đây là dữ liệu có sẵn, nhóm không tự thu thập ảnh. Đơn vị đánh giá là **ảnh**, không phải số hộp hay số người.
+
+Danh sách 5.000 ID ảnh được sắp xếp rồi xáo trộn bằng seed 16, lấy 1.050 ảnh mà không lọc theo nhãn. Phân chia trong [split.csv](artifacts/split.csv):
+
+| Tập | Số ảnh | Mục đích |
+| --- | ---: | --- |
+| `dev` | 200 | So sánh công thức điểm và phát triển phương pháp |
+| `pool` | 800 | Kho chung để hai phương pháp chọn ảnh |
+| Dự phòng, ghi `excluded` | 50 | Bù ảnh gần trùng nếu cần; không tham gia đánh giá |
+
+Nhóm kiểm pHash 64 bit, ngưỡng Hamming ≤ 6 và gom cụm gần trùng. Không phát hiện cụm trong 1.050 ảnh đã dùng, nên không cần ảnh bù; `group_id` là `unknown`. COCO không cung cấp mã cảnh ở đây, vì vậy bước này không bảo đảm mọi ảnh khác nhau về cảnh hoặc thời điểm chụp.
+
+Mỗi phương pháp chọn K=50 từ cùng pool. Hai danh sách trùng 3 ảnh, nên [manifest](data_manifest.csv) có **97 ảnh duy nhất**. Danh sách được khóa tại tag [selection-locked](https://github.com/MHuy21/K5-L2B-DAY16-QuanHuy/tree/selection-locked), commit `0cbf36c`, trước khi mở nhãn pool. SHA256 danh sách: `996bf93ff4bb2e62409d6e6b9488fb8badb6d0429be0876369e8a0be1c830e8a`. Ngày tải ghi nhận: 2026-11-30.
+
+Quyền của từng thành phần được phân biệt như sau:
+
+| Thành phần | Nguồn và phạm vi sử dụng |
+| --- | --- |
+| Annotations COCO | COCO Consortium công bố dưới [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), theo [điều khoản COCO](https://cocodataset.org/dataset/termsofuse.htm). |
+| Ảnh COCO | Bản quyền thuộc chủ ảnh, không mặc nhiên theo license của annotations. Manifest lưu license từng ảnh từ metadata; quyết định dùng nội bộ lab được ghi trong [rights_review.csv](artifacts/rights_review.csv), với phạm vi kiểm tra tại [ghi chú C08](artifacts/rights_review_notes.txt). |
+| Ultralytics / mô hình YOLO | Thư viện dùng trong lab là Ultralytics 8.4.215; [license nguồn Ultralytics](https://github.com/ultralytics/ultralytics/blob/main/LICENSE) là AGPL-3.0. [Trang giấy phép chính thức](https://www.ultralytics.com/license) phân biệt lựa chọn AGPL và Enterprise cho phần mềm/mô hình; nhóm không phân phối weights `.pt` trong repo. |
+| Ảnh minh họa trong `figures/` | Chỉ ba ảnh đã kiểm lại trang Flickr gốc ngày **2026-12-01**, đều còn công bố [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Chú thích ghi tác giả, nguồn và thay đổi đã thực hiện. |
+
+Trong 97 ảnh, 29 ảnh có `share_allowed=yes` theo bộ lọc metadata của plan; đây là danh sách ứng viên để kiểm tiếp, không phải bằng chứng đã kiểm Flickr cho cả 29 ảnh. Ba ảnh công khai bên dưới được chọn sau khi đối chiếu license hiện tại và xem toàn khung để tránh khuôn mặt nhận diện rõ. Nhóm không phóng to hay trích riêng khuôn mặt. Ảnh gốc, nhãn đầy đủ, weights và bộ ảnh xem mù vẫn nằm trong `data/`, `work/` bị Git bỏ qua.
+
+#### Ảnh minh họa đã kiểm nguồn
+
+Màu **đỏ** là hộp GT người nhỏ chưa được M0 ghép đúng; màu **xanh** là dự đoán M0 với conf ≥ 0,30. `verified=true` xác nhận có ít nhất một lỗi mục tiêu trong ảnh, không có nghĩa mọi hộp đỏ đều đã được người xem xác nhận riêng. Các hộp được giữ như bộ ảnh đã dùng để review.
+
+**Ca đúng 1 — `coco-000000210273`, proposed rank 2.** Cảnh giao thông có người nhỏ dọc đường. Ghép hộp tìm được 7 GT ứng viên bị sót, cao 14,95–28,94 px; người xem xác nhận ảnh có lỗi mục tiêu (`verified=true`).
+
+![Người nhỏ dọc đường trong cảnh giao thông; hộp GT bị sót màu đỏ, M0 màu xanh](figures/coco-000000210273.jpg)
+
+Tác giả: [toehk](https://www.flickr.com/photos/toehk/) — [ảnh gốc trên Flickr](https://www.flickr.com/photos/toehk/5336041838/), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). **Đã vẽ thêm hộp và mã hóa lại JPEG.** Tác giả được ghi theo tên tài khoản công khai vì trường tên hiển thị có lỗi ký tự.
+
+**Ca đúng 2 — `coco-000000433515`, proposed rank 6.** Người nhỏ nằm ở xa trên bãi cỏ; có 6 GT ứng viên bị sót, cao 13,02–25,99 px. Kết quả xác minh ở mức ảnh là `true`.
+
+![Cảnh thả diều với người nhỏ ở xa; hộp GT bị sót màu đỏ, M0 màu xanh](figures/coco-000000433515.jpg)
+
+Tác giả: [Chris Osborne](https://www.flickr.com/photos/45809285@N00/) — [ảnh gốc trên Flickr](https://www.flickr.com/photos/45809285@N00/4510111045/), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). **Đã vẽ thêm hộp và mã hóa lại JPEG.**
+
+**Ca sai — `coco-000000423617`, proposed rank 45.** GT đánh dấu 4 ứng viên bỏ sót trong khu vực cabin/kính xe; người xem trả lời `no`, nên `verified=false` theo protocol. Phân tích cụ thể ở mục bên dưới.
+
+![Ca proposed không được xác nhận sau review, với các hộp đỏ trong khu vực cabin xe](figures/coco-000000423617.jpg)
+
+Tác giả: [SgTransport](https://www.flickr.com/photos/sgtransport/) — [ảnh gốc trên Flickr](https://www.flickr.com/photos/sgtransport/8195678412/), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). **Đã vẽ thêm hộp và mã hóa lại JPEG.**
+
+Thông tin ghi công có thể đọc bằng máy tại [figures/credits.csv](figures/credits.csv); [source_checks.json](figures/source_checks.json) lưu cách kiểm nguồn, ngày kiểm và SHA256 từng ảnh. Bằng chứng kết quả của ba ca nằm trong [verification.csv](artifacts/verification.csv).
 
 ### Cài đặt và chạy lại
 
@@ -98,7 +145,19 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 ### Phân tích lỗi và bước tiếp theo
 
-[Mô tả ít nhất một ca sai hoặc một giới hạn của phương pháp. Nêu cách xử lý hoặc cách kiểm chứng tiếp.]
+**Ca sai cụ thể: `coco-000000423617` (proposed rank 45).** Ảnh có điểm `sum=1,300492`, gồm 5 hộp nhỏ của helper không trùng dự đoán M0 đủ tin cậy và 3 hộp nhỏ M0 có conf trong [0,05; 0,30). Ghép với GT cho 4 hộp người cao 21,00–25,09 px chưa được bắt đúng. Tuy nhiên, dòng `review-033` có `confirm=no`, vì vậy kết quả cuối là `verified=false`.
+
+Quan sát ảnh cho thấy các hộp đỏ nằm ở cabin hoặc sau kính xe, nơi chi tiết nhỏ và khó phân biệt. Đây là quan sát để định hướng kiểm tra tiếp; phiếu review không ghi nguyên nhân, nên nhóm **không kết luận GT sai** hoặc người xem sai. Bài học trực tiếp là điểm bất đồng và cờ lỗi theo GT chưa đủ để bảo đảm một ảnh có lỗi được con người xác nhận.
+
+Với công thức `sum`, nhiều hộp ứng viên có thể cộng thành điểm cao; các hộp có thể trùng một người giữa hai nguồn hoặc là dự đoán giả. Đây là cơ chế có thể làm sai thứ tự ưu tiên, chưa phải kết luận đã được chứng minh cho toàn bộ 11 ca proposed không đạt. Thí nghiệm tiếp theo nên kiểm gộp ứng viên theo IoU hoặc giới hạn đóng góp của mỗi vùng, so sánh trên dev rồi đánh giá trên một pool mới; không thay công thức hay danh sách đã khóa của lần chạy này.
+
+**Các điểm cần đọc cùng kết quả:**
+
+- Proposed có 39/50 ảnh đạt và 11/50 ảnh không đạt; baseline có 6/50. Tỷ lệ 78% là tỷ lệ ảnh có lỗi mục tiêu trong danh sách chọn, không phải recall hay độ chính xác tổng thể của detector. Số liệu lấy từ [results.json](artifacts/results.json).
+- Có hai ca proposed `coco-000000151480` và `coco-000000433103` mang `confirm=yes` nhưng `gt_has_failure=false`, nên vẫn được tính `false`. Phiếu không ghi nguyên nhân; không đủ căn cứ quy các ca này cho nhãn thiếu. Người không có nhãn, nếu được ghi `unlabeled_person`, chỉ là ghi chú và không tự tạo một ca lỗi đạt protocol.
+- Hai người đồng ý ban đầu 7/10 ảnh xem chung. [Ba ca bất đồng](artifacts/review_resolution.csv) được chốt bằng việc Huy chấp nhận câu trả lời của Quân. Đây là quy trình phân xử đã ghi nhận, không phải một lượt xác minh độc lập thứ ba. Lần sau nên yêu cầu lý do cụ thể cho bất đồng hoặc thêm người phân xử độc lập.
+- Chỉ dùng 1.000/5.000 ảnh val2017 cho dev và pool, một seed baseline và K=50; không suy rộng chênh lệch +66 điểm phần trăm cho mọi kho ảnh. Cần nhiều seed, một pool mới và ước lượng độ biến động để kiểm chứng độ ổn định.
+- pHash chỉ giúp phát hiện gần trùng; chưa có tách cảnh thực sự. Người có hộp cao dưới 32 px cũng có thể do che khuất hoặc cắt mép ảnh, không chỉ do ở xa. Hai model cùng họ có thể bỏ sót giống nhau; việc benchmark có từng được dùng khi phát triển model cũng chưa được nhóm xác minh độc lập.
 
 ### Demo và đóng góp
 

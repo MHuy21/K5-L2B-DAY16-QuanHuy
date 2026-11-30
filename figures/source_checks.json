@@ -1,0 +1,50 @@
+[
+  {
+    "sample_id": "coco-000000210273",
+    "source_page": "https://www.flickr.com/photos/toehk/5336041838/",
+    "flickr_photo_id": "5336041838",
+    "author_credit": "toehk",
+    "author_url": "https://www.flickr.com/photos/toehk",
+    "photo_title": "Wuhan | Bussirong",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "checked_on": "2026-12-01",
+    "check_method": "Live Flickr ImageObject JSON-LD and visible photo license link both identify CC BY 2.0",
+    "privacy_check": "Full-frame visual inspection: no clearly recognizable face selected as subject; no magnified face crops",
+    "local_source_page_sha256": "bebbca5eda02053d9637bfa4e30deecaca7030e7a8cad9944a6022b3431967e1",
+    "figure_sha256": "4045ce6c76f79721b996c7eb30892c3b6e18427634431df11110e186e1e8af17",
+    "transformations": "Added red GT-miss and green M0 boxes; JPEG re-encoding; no crop or face enlargement",
+    "notes": "Creator credited by public account alias toehk because the displayed real-name field contains a replacement character."
+  },
+  {
+    "sample_id": "coco-000000433515",
+    "source_page": "https://www.flickr.com/photos/45809285@N00/4510111045/",
+    "flickr_photo_id": "4510111045",
+    "author_credit": "Chris Osborne",
+    "author_url": "https://www.flickr.com/photos/45809285@N00",
+    "photo_title": "streatham common kite day in full effect. nice bit of wind for it! #fb",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "checked_on": "2026-12-01",
+    "check_method": "Live Flickr ImageObject JSON-LD and visible photo license link both identify CC BY 2.0",
+    "privacy_check": "Full-frame visual inspection: no clearly recognizable face selected as subject; no magnified face crops",
+    "local_source_page_sha256": "f9fc8d4b49eec3d88e23189bd3925b6db0a0ae994a7bad147d33550cffd974d3",
+    "figure_sha256": "68966c46792386467c39769842d3155614aac0780f24b6f47c58e382620ca13a",
+    "transformations": "Added red GT-miss and green M0 boxes; JPEG re-encoding; no crop or face enlargement",
+    "notes": ""
+  },
+  {
+    "sample_id": "coco-000000423617",
+    "source_page": "https://www.flickr.com/photos/sgtransport/8195678412/",
+    "flickr_photo_id": "8195678412",
+    "author_credit": "SgTransport",
+    "author_url": "https://www.flickr.com/photos/sgtransport",
+    "photo_title": "Mercedes-Benz O405G Hispano Mk2 TIB991Y 180",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "checked_on": "2026-12-01",
+    "check_method": "Live Flickr ImageObject JSON-LD and visible photo license link both identify CC BY 2.0",
+    "privacy_check": "Full-frame visual inspection: no clearly recognizable face selected as subject; no magnified face crops",
+    "local_source_page_sha256": "cafad2bc4fe4198e8f28cad6d5ea6c0ee5675b7f68f1fa7a127baf7815e14199",
+    "figure_sha256": "28bf17506950bc0b53b4ed18843804e311e005f4a9519fb6e0fdf8bf64846ef2",
+    "transformations": "Added red GT-miss and green M0 boxes; JPEG re-encoding; no crop or face enlargement",
+    "notes": ""
+  }
+]
