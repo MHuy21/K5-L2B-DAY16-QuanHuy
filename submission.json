@@ -1,22 +1,22 @@
 {
   "schema": "day16-codex-v1",
-  "group_id": "",
+  "group_id": "2A202603301",
   "track": "A",
   "status": "draft",
   "protocol": {
-    "pool": "",
+    "pool": "Một phần COCO val2017, 800 ảnh, danh sách tại artifacts/split.csv",
     "evaluation_unit": "image",
     "baseline": {
-      "name": "",
-      "seed": null
+      "name": "Lấy mẫu ngẫu nhiên",
+      "seed": 16
     },
     "proposed": {
-      "name": "",
+      "name": "Bất đồng giữa yolo26n@640 và yolo26s@1280, cộng hộp nhỏ điểm thấp",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
-    "k": null,
-    "target_failure": ""
+    "split_rule": "Xáo trộn mã ảnh val2017 với seed 16: 200 ảnh đầu là dev, 800 ảnh kế là pool, 50 ảnh dự phòng. Loại ảnh pool gần trùng ảnh dev (pHash, Hamming <= 6).",
+    "verification_rule": "Sau khi khóa danh sách: ghép 1-1 GT person (iscrowd=0) với dự đoán yolo26n@640, ultralytics 8.4.215, conf >= 0,30, IoU >= 0,50; sau đó người xem mù xác nhận.",
+    "k": 50,
+    "target_failure": "Ảnh có ít nhất một người cao từ 8 đến dưới 32 px (ảnh gốc) mà yolo26n@640 bỏ sót."
   }
 }
