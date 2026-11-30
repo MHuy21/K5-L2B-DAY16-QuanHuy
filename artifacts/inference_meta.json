@@ -1,0 +1,38 @@
+{
+  "run_at": "2026-11-30T17:22:27",
+  "python": "3.12.10",
+  "ultralytics": "8.4.215",
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "device": "cpu",
+  "class": "person",
+  "conf_min_saved": 0.05,
+  "nms_iou": 0.7,
+  "max_det": 300,
+  "split_sha256": "525c0464171a4f78d4ba646e5b150a5bfab4d33a7ca46c23b7754359a1f366dd",
+  "images": {
+    "total": 1000,
+    "dev": 200,
+    "pool": 800
+  },
+  "models": {
+    "m0": {
+      "weights": "yolo26n.pt",
+      "imgsz": 640,
+      "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+      "boxes": 3956,
+      "images_without_boxes": 405,
+      "seconds": 30.4,
+      "sec_per_image": 0.03
+    },
+    "helper": {
+      "weights": "yolo26s.pt",
+      "imgsz": 1280,
+      "sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+      "boxes": 4769,
+      "images_without_boxes": 402,
+      "seconds": 164.3,
+      "sec_per_image": 0.164
+    }
+  }
+}
