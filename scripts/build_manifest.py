@@ -3,10 +3,12 @@
 Usage in GD5 (use the actual download date):
   python scripts/build_manifest.py --access-date YYYY-MM-DD
 
-Default output is work/manifest_preview.csv. Rights remain review/excluded until
-the reviewer supplies --rights-csv with columns sample_id,rights_status,
-approved_use,rights_checked_on,rights_checked_by,share_allowed. This script
-copies reviewed decisions; it does not perform a legal or Flickr license review.
+Default output is work/manifest_preview.csv. Supply --rights-csv with columns
+sample_id,rights_status,approved_use,rights_checked_on,rights_checked_by,
+share_allowed for recorded per-image decisions. Alternatively use
+--review-coco-metadata --checked-on YYYY-MM-DD --checked-by IDENTITY to apply
+the lab policy to known recorded licenses. Without either, rights stay review.
+This script does not perform a legal or live Flickr license review.
 Use --out data_manifest.csv when ready for C08. Never replace locked selections
 because an image needs rights review.
 """
@@ -24,6 +26,52 @@ FIELDS = ["sample_id", "source_name", "source_url", "source_version",
           "share_allowed", "transformations", "checksum", "role", "group_id"]
 REVIEW_FIELDS = ["rights_status", "approved_use", "rights_checked_on",
                  "rights_checked_by", "share_allowed"]
+LICENSE_URLS = {1: "creativecommons.org/licenses/by-nc-sa/2.0",
+                2: "creativecommons.org/licenses/by-nc/2.0",
+                3: "creativecommons.org/licenses/by-nc-nd/2.0",
+                4: "creativecommons.org/licenses/by/2.0",
+                5: "creativecommons.org/licenses/by-sa/2.0",
+                6: "creativecommons.org/licenses/by-nd/2.0",
+                7: "flickr.com/commons/usage",
+                8: "www.usa.gov/copyright.shtml"}
+
+
+def metadata_reviews(selection, metadata, checked_on, checked_by):
+    """Apply the lab's local noncommercial-use policy to COCO license metadata.
+
+    This is an automated metadata check, not a live check of each Flickr page.
+    Public figures still require source-page/license/author review in GD6.
+    """
+    date.fromisoformat(checked_on)
+    if not checked_by.strip():
+        raise ValueError("A truthful reviewer/automation identity is required")
+    images = unique_index(metadata["images"], "id")
+    licenses = unique_index(metadata["licenses"], "id")
+    reviews = []
+    for sid in sorted({r["sample_id"] for r in selection}):
+        im = images[int(sid.removeprefix("coco-"))]
+        license_id = im.get("license")
+        info = licenses.get(license_id, {})
+        url = info.get("url", "").removeprefix("https://").removeprefix("http://").rstrip("/")
+        known = (license_id in LICENSE_URLS and url == LICENSE_URLS[license_id]
+                 and bool(info.get("name")) and bool(im.get("coco_url")))
+        reviews.append(dict(sample_id=sid, rights_status="allowed" if known else "review",
+                            approved_use="lab", rights_checked_on=checked_on,
+                            rights_checked_by=checked_by,
+                            share_allowed=("yes" if license_id in (4, 5, 7, 8) else "no")
+                            if known else "review"))
+    return reviews
+
+
+def write_csv(path, fields, rows):
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_bytes(stream.getvalue().encode("utf-8"))
+    temporary.replace(path)
 
 
 def read_rows(path):
@@ -109,19 +157,26 @@ def main():
     parser.add_argument("--image-dir", type=Path, default=Path("data/val2017"))
     parser.add_argument("--access-date", required=True, help="Actual image download date YYYY-MM-DD")
     parser.add_argument("--rights-csv", type=Path, help="Per-image decisions supplied by reviewer")
+    parser.add_argument("--review-coco-metadata", action="store_true",
+                        help="Apply the lab policy to recorded COCO licenses (not live Flickr review)")
+    parser.add_argument("--checked-on", help="Metadata review date YYYY-MM-DD")
+    parser.add_argument("--checked-by", help="Actual reviewer or automation identity")
+    parser.add_argument("--rights-out", type=Path, default=Path("artifacts/rights_review.csv"))
     parser.add_argument("--out", type=Path, default=Path("work/manifest_preview.csv"))
     args = parser.parse_args()
-    rows = build_rows(read_rows(args.selection), read_rows(args.split),
-                      json.loads(args.metadata.read_bytes()), args.image_dir,
-                      args.access_date, read_rows(args.rights_csv) if args.rights_csv else ())
-    stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(rows)
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    temporary = args.out.with_suffix(args.out.suffix + ".tmp")
-    temporary.write_bytes(stream.getvalue().encode("utf-8"))
-    temporary.replace(args.out)
+    selection = read_rows(args.selection)
+    metadata = json.loads(args.metadata.read_bytes())
+    if args.review_coco_metadata:
+        if args.rights_csv or not args.checked_on or not args.checked_by:
+            parser.error("Metadata review requires --checked-on, --checked-by and no --rights-csv")
+        reviews = metadata_reviews(selection, metadata, args.checked_on, args.checked_by)
+    else:
+        reviews = read_rows(args.rights_csv) if args.rights_csv else ()
+    rows = build_rows(selection, read_rows(args.split), metadata, args.image_dir,
+                      args.access_date, reviews)
+    if args.review_coco_metadata:
+        write_csv(args.rights_out, ["sample_id"] + REVIEW_FIELDS, reviews)
+    write_csv(args.out, FIELDS, rows)
     pending = sum(r["rights_status"] != "allowed" for r in rows)
     print(f"Wrote {len(rows)} unique samples to {args.out}; {pending} not allowed/pending.")
     if pending:

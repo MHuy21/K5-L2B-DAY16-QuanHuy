@@ -1,0 +1,44 @@
+C08 - COCO metadata rights review
+Checked on: 2026-11-30 (Asia/Saigon)
+Checker: Codex for Quan (automated COCO metadata review, not human sign-off)
+Access date: 2026-11-30, consistent with local downloaded image timestamps.
+
+Scope: all 97 distinct samples in artifacts/selection_locked.csv. No selection
+was replaced. Source records are work/image_meta.json, extracted mechanically
+from COCO instances_val2017 metadata. License references retain the recorded
+license name and URL; image checksums are SHA256 of the local source JPG bytes.
+artifacts/rights_review.csv records the per-image decisions used for the manifest.
+
+The group's lab policy accepts known recorded license IDs 1-8 for local,
+noncommercial lab use. Known license IDs and exact expected URL paths were
+checked programmatically. Missing/unknown records would remain review/excluded.
+All 97 records matched known licenses and have a COCO source URL.
+share_allowed=yes is the lab policy's metadata-based eligibility (IDs 4,5,7,8),
+not a claim that the present Flickr page, author, or all personality/privacy
+rights have been checked. It does not authorize immediate public upload.
+Source-page, author and current-license checks for the actual public figures
+must still be done in GD6. All original and annotated review JPGs stay in work/.
+
+Recorded license counts across selected images:
+1 BY-NC-SA: 26; 2 BY-NC: 13; 3 BY-NC-ND: 25; 4 BY: 20;
+5 BY-SA: 8; 6 BY-ND: 4; 7 No known copyright restrictions: 1.
+29 records are eligible for public-figure consideration under the lab's policy;
+68 are marked share_allowed=no. No originals or review pictures are committed.
+
+Primary sources opened during this metadata review:
+https://creativecommons.org/licenses/by-nc-sa/2.0/
+https://creativecommons.org/licenses/by-nc/2.0/
+https://creativecommons.org/licenses/by-nc-nd/2.0/
+https://creativecommons.org/licenses/by/2.0/
+https://creativecommons.org/licenses/by-sa/2.0/
+https://creativecommons.org/licenses/by-nd/2.0/
+https://www.flickr.com/commons/usage/
+https://cocodataset.org/#termsofuse
+The COCO site loads its terms dynamically; full terms text was not extracted.
+No claim of a fresh check of all 97 Flickr source pages is made.
+
+Selection lock checked on remote GitHub before opening pool_gt.json:
+https://github.com/MHuy21/K5-L2B-DAY16-QuanHuy/releases/tag/selection-locked
+Annotated tag object: d9c4eaefb376d923ae2bc497cbedb481da8dd8f7
+Peeled commit: 0cbf36c080b1a7e0a34ad3ddcd03d8805c563a88
+Local tag fetched from the HTTPS remote, with no force and no commit/push.
