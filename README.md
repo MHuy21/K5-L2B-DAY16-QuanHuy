@@ -242,7 +242,7 @@ Với công thức `sum`, nhiều hộp ứng viên có thể cộng thành đi�
 | Dương Mạnh Huy | Cấu hình thử nghiệm, tải dữ liệu, suy luận, chấm điểm và chọn công thức, khóa danh sách, xem mù 54 ảnh, kiểm tra bài nộp, README các mục Vấn đề, Cài đặt, Kết quả, Demo |
 | Phạm Minh Quân | Chia tập và kiểm ảnh gần trùng, ghép hộp và test, manifest và quyền sử dụng, công cụ xem mù, xem mù 53 ảnh, hình minh họa, README các mục Dữ liệu và Phân tích lỗi      |
 
-**Sử dụng AI.** Huy dùng Claude viết các script của mình, kiểm tra chéo.Câu trả lời xem mù của Huy do Huy tự đưa ra. Phía Quân có dùng Codex để kiểm metadata quyền sử dụng ([ghi chú C08](artifacts/rights_review_notes.txt)).
+**Sử dụng AI.** Huy dùng Claude viết các script của mình, kiểm tra chéo. Câu trả lời xem mù của Huy do Huy tự đưa ra. Phía Quân có dùng Codex để kiểm metadata quyền sử dụng ([ghi chú C08](artifacts/rights_review_notes.txt)).
 
 **Bước demo.** Chạy lại `select_images.py --check`, mở tag `selection-locked` để chỉ ra danh sách có trước kết quả.
 
